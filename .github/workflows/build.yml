@@ -10,6 +10,7 @@ jobs:
         version: ['26.4.1', '1.21.11']
     steps:
       - uses: actions/checkout@v6
+      - run: for f in *.zip; do unzip -o "$f"; done
       - uses: actions/setup-java@v5
         with:
           java-version: '25'
@@ -20,4 +21,3 @@ jobs:
         with:
           name: blockphone-${{ matrix.version }}
           path: blockphone-${{ matrix.version }}/build/libs/
-          
